@@ -146,7 +146,9 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   `frontend-design`) el fondo es un SVG `HeroGraph` (`hero-graph.tsx`):
   un grafo de ramas git (feat/fix/refactor que vuelven a master con merges
   `--no-ff`), con la clase `.hero-graph` en `globals.css`, enmascarado hacia
-  el texto y oculto en < 640px. Se quitaron la aurora, la grilla, el grano y
+  el texto. En < 640px (2026-12-22, pedido de Loren) el hero va centrado y
+  el grafo corre a todo el alto detrás del texto (tronco al centro, opacidad
+  0.45, desvanecido arriba y abajo). Se quitaron la aurora, la grilla, el grano y
   la píldora "Disponible para nuevas oportunidades". La terminal del hero es
   el único elemento llamativo; sus colores de agente son tokens
   `--agent-scout/-reasoner/-worker`. Sin rótulos `section-kicker` sobre los

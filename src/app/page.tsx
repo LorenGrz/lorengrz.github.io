@@ -154,7 +154,7 @@ export default function Home() {
           <HeroGraph />
 
           <div className="relative mx-auto grid w-full max-w-container gap-10 px-page py-section lg:grid-cols-[1fr_460px] lg:items-center">
-            <div className="hero-intro max-w-3xl">
+            <div className="hero-intro max-w-3xl text-center sm:text-left">
               <h1
                 className="text-5xl font-bold leading-[0.95] tracking-tight text-on-surface sm:text-6xl lg:text-7xl"
                 style={{ fontVariationSettings: "'wdth' 120" }}
@@ -167,7 +167,7 @@ export default function Home() {
                 </span>
               </h1>
               <p className="mt-5 text-xl font-medium text-on-surface sm:text-2xl">Software developer y AI Engineer</p>
-              <p className="mt-3 max-w-xl text-lg leading-7 text-on-surface-variant">
+              <p className="mx-auto mt-3 max-w-xl text-lg leading-7 text-on-surface-variant sm:mx-0">
                 Construyo productos con IA integrada que resuelven problemas concretos, del primer boceto al uso real.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

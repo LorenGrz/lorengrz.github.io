@@ -456,10 +456,16 @@ html.js .scroll-graph-line {
   }
 }
 
-/* On phones the graph would sit behind the text column — drop it. */
+/* On phones the text is centered, so the graph runs the full height of the hero
+   behind it (trunk on the center line), faint and faded at the top and bottom. */
 @media (max-width: 639px) {
   .hero-graph {
-    display: none;
+    inset: 0 auto 0 50%;
+    width: 600px;
+    transform: translateX(-50%);
+    opacity: 0.45;
+    mask-image: linear-gradient(to bottom, transparent, black 25%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 25%, black 90%, transparent);
   }
 }
 

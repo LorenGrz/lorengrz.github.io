@@ -125,6 +125,13 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   era un `IntersectionObserver` que se desincronizaba al volver de Contacto),
   y el botón "CV" a la derecha (`ml-auto`, sin `justify-between`: con un solo
   hijo visible en mobile ese `justify-between` lo mandaba a la izquierda).
+  Navbar glass sin bordes (2026-12-22, pedido de Loren): píldora, botón CV y
+  botón del menú son vidrio (`--fill-soft`, blur 18px, `--shadow-glass`:
+  brillo interno de 1px + sombra suave); el indicador activo es translúcido
+  (no blanco sólido). Ningún botón del sitio lleva borde (`.button-secondary`,
+  `.contact-link`, `.cv-action` usan `--fill-soft` + `--shadow-soft`); el menú
+  mobile tampoco tiene separadores. Variantes evaluadas:
+  https://claude.ai/artifact/2TdwFqcdtRUo9BUYbWs7u5 (privado, eligió la A).
   El toggle mobile/pill es a `lg` (1024px), no `md` — a 768-1024 la píldora
   con 5 links + CV quedaba apretada. Menú mobile a pantalla completa con el
   mismo `open`/Escape de antes; los links de redes del menú mobile reusan la

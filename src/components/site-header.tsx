@@ -136,7 +136,7 @@ export function SiteHeader() {
           <nav aria-label="Principal" className="flex flex-col">
             {links.map((link) => (
               <a
-                className="border-b border-outline-variant py-3.5 text-2xl font-semibold tracking-tight text-on-surface sm:py-4 sm:text-3xl"
+                className="py-3.5 text-2xl font-semibold tracking-tight text-on-surface sm:py-4 sm:text-3xl"
                 style={{ fontVariationSettings: "'wdth' 112" }}
                 href={link.href}
                 key={link.href}

@@ -21,6 +21,12 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Buttons and the nav carry no border: a light fill, a 1px top highlight and a
+     soft shadow give them their edge. Glass adds a blur on top for the navbar. */
+  --fill-soft: color-mix(in srgb, var(--on-surface) 6%, transparent);
+  --fill-soft-hover: color-mix(in srgb, var(--on-surface) 10%, transparent);
+  --shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 32px rgba(0, 0, 0, 0.35);
 }
 
 @theme inline {
@@ -116,7 +122,6 @@ body {
   font-weight: 700;
   transition:
     background-color 150ms var(--ease),
-    border-color 150ms var(--ease),
     color 150ms var(--ease),
     transform 150ms var(--ease);
 }
@@ -134,14 +139,13 @@ body {
 }
 
 .button-secondary {
-  border: 1px solid var(--outline);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  background: var(--fill-soft);
+  box-shadow: var(--shadow-soft);
   color: var(--on-surface);
 }
 
 .button-secondary:hover {
-  border-color: color-mix(in srgb, var(--primary) 70%, var(--outline));
-  background: var(--surface-variant);
+  background: var(--fill-soft-hover);
 }
 
 /* A trailing arrow that nudges toward where the button goes. */
@@ -165,21 +169,19 @@ body {
   gap: 0.625rem;
   min-height: 56px;
   padding: 0.875rem 1.25rem;
-  border: 1px solid var(--outline);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--fill-soft);
+  box-shadow: var(--shadow-soft);
   color: var(--on-surface);
   font-size: 0.9rem;
   font-weight: 600;
   transition:
-    border-color 150ms var(--ease),
     color 150ms var(--ease),
     background-color 150ms var(--ease),
     transform 150ms var(--ease);
 }
 
 .contact-link:hover {
-  border-color: var(--primary);
   color: var(--primary);
   background: var(--primary-soft);
 }
@@ -196,10 +198,10 @@ body {
   gap: 0.25rem;
   padding: 0.375rem;
   border-radius: 999px;
-  border: 1px solid var(--outline-variant);
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  background: var(--fill-soft);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow-glass);
 }
 
 .nav-pill-link {
@@ -213,8 +215,9 @@ body {
   transition: color 200ms ease;
 }
 
+.nav-pill-link:hover,
 .nav-pill-link[data-active="true"] {
-  color: var(--background);
+  color: var(--on-surface);
 }
 
 /* Lives inside the active link; motion's layoutId slides it between links. */
@@ -223,7 +226,7 @@ body {
   inset: 0;
   z-index: -1;
   border-radius: 999px;
-  background: var(--on-surface);
+  background: color-mix(in srgb, var(--on-surface) 12%, transparent);
 }
 
 /* Header: a soft fade behind the nav once the page has scrolled. */
@@ -259,18 +262,20 @@ body {
   width: 48px;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
-  border: 1px solid var(--outline-variant);
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border-radius: 999px;
+  background: var(--fill-soft);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow-glass);
   font-family: var(--font-mono);
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--on-surface);
-  transition: border-color 150ms ease;
+  transition: background-color 150ms var(--ease);
 }
 
 .nav-mark:hover {
-  border-color: var(--primary);
+  background: var(--fill-soft-hover);
 }
 
 .nav-cv-link {
@@ -279,21 +284,21 @@ body {
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  border: 1px solid var(--outline-variant);
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  background: var(--fill-soft);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow-glass);
   padding: 0 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--on-surface);
   transition:
-    border-color 150ms var(--ease),
+    background-color 150ms var(--ease),
     transform 150ms var(--ease);
 }
 
 .nav-cv-link:hover {
-  border-color: color-mix(in srgb, var(--primary) 70%, var(--outline));
+  background: var(--fill-soft-hover);
 }
 
 /* ── Hero background: a git graph of the branch flow (hero-graph.tsx) that
@@ -1212,31 +1217,28 @@ html:not(.js) .timeline-line {
   min-width: 44px;
   height: 44px;
   padding: 0 0.875rem;
-  border: 1px solid var(--outline);
   border-radius: 999px;
+  background: var(--fill-soft);
+  box-shadow: var(--shadow-soft);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--on-surface);
   transition:
     background-color 150ms var(--ease),
-    border-color 150ms var(--ease),
     transform 150ms var(--ease);
 }
 
 .cv-action:hover {
-  border-color: color-mix(in srgb, var(--primary) 70%, var(--outline));
-  background: var(--surface-variant);
+  background: var(--fill-soft-hover);
 }
 
 .cv-action-primary {
   padding: 0;
-  border-color: transparent;
   background: var(--primary);
   color: #140a03;
 }
 
 .cv-action-primary:hover {
-  border-color: transparent;
   background: #fb8a3c;
 }
 

@@ -140,8 +140,16 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   bloquean el scroll de fondo (`html:has(...)` en `globals.css`).
 - Modal del CV (`cv-download-modal.tsx`, 2026-12-15): `<dialog>` nativo con
   `showModal()` (foco atrapado, Escape y foco de vuelta al botón los da el
-  navegador); entrada y salida en CSS (`.cv-dialog`, `@starting-style`). Cada
-  idioma tiene "Abrir" (pestaña nueva) y descargar (`download`).
+  navegador). Cada idioma tiene "Abrir" (pestaña nueva) y descargar
+  (`download`). Desde 2026-12-22 (pedido de Loren): bajo `lg` es una hoja
+  inferior como la de proyectos (sube en CSS, `@starting-style`; se cierra
+  deslizando hacia abajo con el hook compartido
+  `components/motion/use-swipe-close.ts`, que usa también
+  `project-index.tsx`). Desde `lg`, efecto genie: sale angosto del botón que
+  lo abrió y se ensancha con rebote, y al cerrar (botón, fondo o Escape vía
+  `cancel`) vuelve a ese botón; lo anima el componente con Web Animations, por
+  eso `.cv-dialog` no tiene transición CSS en `lg`. Con
+  `prefers-reduced-motion` aparece y desaparece quieto.
 - Hero: sin imagen de fondo. Desde 2026-10-30 (refinamiento con
   `frontend-design`) el fondo es un SVG `HeroGraph` (`hero-graph.tsx`):
   un grafo de ramas git (feat/fix/refactor que vuelven a master con merges

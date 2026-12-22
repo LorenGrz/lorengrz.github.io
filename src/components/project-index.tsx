@@ -1,15 +1,13 @@
 "use client"
 
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { flushSync } from "react-dom"
-import { animate, motion, MotionConfig, useDragControls, useMotionValue, useReducedMotion, type PanInfo } from "motion/react"
+import { motion, MotionConfig, useReducedMotion } from "motion/react"
 import type { Project } from "@/lib/projects/project"
 import { ProjectLinks, ProjectVisual, StackChips, StatusPill } from "@/components/project-parts"
+import { useSwipeClose } from "@/components/motion/use-swipe-close"
 
 const EASE = [0.2, 0.8, 0.2, 1] as const
-// A drag past this distance (px) or this downward speed (px/s) closes the sheet.
-const SWIPE_CLOSE_OFFSET = 100
-const SWIPE_CLOSE_VELOCITY = 600
 
 const year = (project: Project) => new Date(project.createdAt).getUTCFullYear()
 
@@ -25,10 +23,8 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
   const [active, setActive] = useState(0)
   const [sheetIndex, setSheetIndex] = useState(0)
   const sheet = useRef<HTMLDialogElement>(null)
-  const panel = useRef<HTMLDivElement>(null)
   const titleId = useId()
-  const y = useMotionValue(0)
-  const drag = useDragControls()
+  const { panel, y, drag, reset, startDrag, endDrag } = useSwipeClose(sheet)
   const reduce = useReducedMotion()
   const list = useRef<HTMLUListElement>(null)
   const [bar, setBar] = useState<{ top: number; height: number } | null>(null)
@@ -52,31 +48,11 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
     if (!dialog) return
     // Render the chosen project before the dialog shows, so the old one never flashes.
     flushSync(() => setSheetIndex(i))
-    delete dialog.dataset.swiped
-    y.set(0)
+    reset()
     dialog.showModal()
   }
 
   const closeSheet = () => sheet.current?.close()
-
-  const startDrag = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") drag.start(e)
-  }
-
-  const endDrag = (_: unknown, info: PanInfo) => {
-    const dialog = sheet.current
-    if (!dialog) return
-    if (info.offset.y > SWIPE_CLOSE_OFFSET || info.velocity.y > SWIPE_CLOSE_VELOCITY) {
-      // The panel leaves by the swipe itself, so the dialog skips its CSS exit.
-      const distance = panel.current?.offsetHeight ?? window.innerHeight
-      animate(y, distance, { duration: reduce ? 0 : 0.2, ease: EASE }).then(() => {
-        dialog.dataset.swiped = "true"
-        dialog.close()
-      })
-    } else {
-      animate(y, 0, { duration: reduce ? 0 : 0.25, ease: EASE })
-    }
-  }
 
   const current = projects[sheetIndex]
 

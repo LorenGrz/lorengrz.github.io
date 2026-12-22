@@ -1102,38 +1102,43 @@ html:not(.js) .timeline-line {
     0 0 0 7px color-mix(in srgb, var(--primary) 45%, transparent);
 }
 
-/* ── CV dialog (cv-download-modal.tsx): native <dialog>, enter and exit as CSS
-   transitions (@starting-style + allow-discrete; a browser without them just
-   skips the motion). ── */
+/* ── CV dialog (cv-download-modal.tsx): native <dialog>. Below lg a bottom sheet
+   that slides up (CSS transition with @starting-style + allow-discrete; a browser
+   without them just skips the motion) and follows a swipe down, moved by motion
+   on the inner panel. From lg a centred panel whose genie in and out is played by
+   the component (Web Animations), so it carries no CSS transition there. ── */
 .cv-dialog {
-  width: min(100% - 2rem, 26rem);
+  width: 100%;
   max-width: none;
-  margin: auto;
+  max-height: none;
+  margin: auto 0 0;
   padding: 0;
-  border: 1px solid var(--outline-variant);
-  border-radius: 1.25rem;
-  background: var(--surface);
+  border: 0;
+  background: transparent;
   color: var(--on-surface);
-  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
-  opacity: 0;
-  transform: translateY(10px) scale(0.97);
+  /* Opened from the hero, it would inherit its centered text on phones. */
+  text-align: start;
+  overflow: visible;
+  transform: translateY(100%);
   transition:
-    opacity 220ms var(--ease),
-    transform 220ms var(--ease),
-    overlay 220ms allow-discrete,
-    display 220ms allow-discrete;
+    transform 280ms var(--ease-enter),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
 }
 
 .cv-dialog[open] {
-  opacity: 1;
   transform: none;
 }
 
 @starting-style {
   .cv-dialog[open] {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(100%);
   }
+}
+
+/* Closed by a swipe: the panel already left with the finger. */
+.cv-dialog[data-swiped] {
+  transition: none;
 }
 
 .cv-dialog::backdrop {
@@ -1158,10 +1163,61 @@ html:not(.js) .timeline-line {
   }
 }
 
+/* The genie exit runs before close(): the backdrop clears alongside it. */
+.cv-dialog[data-closing]::backdrop {
+  background: rgba(5, 6, 9, 0);
+  backdrop-filter: blur(0);
+}
+
 .cv-dialog-panel {
-  padding: 1.5rem;
-  background: radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 60%);
-  border-radius: inherit;
+  position: relative;
+  padding: 1.75rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  border: 1px solid var(--outline-variant);
+  border-bottom: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background:
+    radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 60%),
+    var(--surface);
+  box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, 0.7);
+  touch-action: none;
+}
+
+.cv-dialog-grip {
+  position: absolute;
+  top: 0.625rem;
+  left: 50%;
+  width: 2.5rem;
+  height: 0.3125rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--on-surface) 35%, transparent);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 1024px) {
+  .cv-dialog {
+    width: min(100% - 2rem, 26rem);
+    margin: auto;
+    transform: none;
+    transition: none;
+  }
+
+  @starting-style {
+    .cv-dialog[open] {
+      transform: none;
+    }
+  }
+
+  .cv-dialog-panel {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--outline-variant);
+    border-radius: 1.25rem;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+    touch-action: auto;
+  }
+
+  .cv-dialog-grip {
+    display: none;
+  }
 }
 
 .cv-dialog-icon {
@@ -1476,7 +1532,9 @@ html.js .hero-aside {
     transition: none;
   }
 
-  /* The sheet appears and leaves in place: no slide from the bottom edge. */
+  /* The sheets appear and leave in place: no slide from the bottom edge. */
+  .cv-dialog,
+  .cv-dialog[open],
   .project-sheet,
   .project-sheet[open] {
     transform: none;

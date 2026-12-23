@@ -1311,7 +1311,9 @@ html:not(.js) .timeline-line {
 
 /* ── Project sheet (project-index.tsx): native <dialog> like the CV one. Below
    lg it is a bottom sheet that slides up (and follows a swipe down, moved by
-   motion on the inner panel); from lg it is a centred panel. ── */
+   motion on the inner panel); from lg a centred panel whose genie in and out of
+   the clicked row is played by the component (useGenie), so it carries no CSS
+   transition there. ── */
 .project-sheet {
   width: 100%;
   max-width: none;
@@ -1366,6 +1368,12 @@ html:not(.js) .timeline-line {
   }
 }
 
+/* The genie exit runs before close(): the backdrop clears alongside it. */
+.project-sheet[data-closing]::backdrop {
+  background: rgba(5, 6, 9, 0);
+  backdrop-filter: blur(0);
+}
+
 .project-sheet-panel {
   max-height: 90dvh;
   overflow-y: auto;
@@ -1417,24 +1425,13 @@ html:not(.js) .timeline-line {
   .project-sheet {
     width: min(100% - 4rem, 40rem);
     margin: auto;
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-    transition:
-      opacity 220ms var(--ease),
-      transform 220ms var(--ease),
-      overlay 220ms allow-discrete,
-      display 220ms allow-discrete;
-  }
-
-  .project-sheet[open] {
-    opacity: 1;
     transform: none;
+    transition: none;
   }
 
   @starting-style {
     .project-sheet[open] {
-      opacity: 0;
-      transform: translateY(10px) scale(0.97);
+      transform: none;
     }
   }
 

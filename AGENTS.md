@@ -149,8 +149,9 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   `components/motion/use-swipe-close.ts`, que usa también
   `project-index.tsx`). Desde `lg`, efecto genie: sale angosto del botón que
   lo abrió y se ensancha con rebote, y al cerrar (botón, fondo o Escape vía
-  `cancel`) vuelve a ese botón; lo anima el componente con Web Animations, por
-  eso `.cv-dialog` no tiene transición CSS en `lg`. Con
+  `cancel`) vuelve a ese botón; lo anima el hook compartido
+  `components/motion/use-genie.ts` (Web Animations), por eso `.cv-dialog` no
+  tiene transición CSS en `lg`. Con
   `prefers-reduced-motion` aparece y desaparece quieto.
 - Hero: sin imagen de fondo. Desde 2026-10-30 (refinamiento con
   `frontend-design`) el fondo es un SVG `HeroGraph` (`hero-graph.tsx`):
@@ -226,7 +227,9 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   el del CV: foto grande, título, resumen completo, stack, nota y links); se
   cierra deslizando hacia abajo (drag de motion sobre la foto), con Escape,
   tocando el fondo o con el botón, y bloquea el scroll con `html:has(...)`.
-  En desktop, click en una fila abre la misma hoja como panel centrado. Sin
+  En desktop, click en una fila abre la misma hoja como panel centrado, con
+  el mismo genie del CV (2026-12-22, pedido de Loren): sale de la fila
+  clickeada y al cerrar (botón, fondo o Escape) vuelve a ella (`useGenie`). Sin
   JS no hay panel ni hoja y cada fila muestra sus links y nota; con
   `prefers-reduced-motion`, crossfade, hoja e indicador quedan quietos.
   Ninguna fila entra por scroll: solo el bloque entero usa `Reveal`.

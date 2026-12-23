@@ -368,13 +368,14 @@ export const seedProjects = [
       "Proyecto académico grupal con frontends SPA, backend REST, arquitectura por capas, flujo de PRs en GitHub y Docker.",
     stack: ["React", "Svelte", "TypeScript", "Kotlin", "Spring Boot", "Docker"],
     githubUrl: "https://github.com/LorenGrz/AlgoQuePedir",
+    liveUrl: "https://lorengrz.github.io/landing-algoquepedir/",
     repositoryNote: "Proyecto académico grupal — UNSAM.",
     status: "completed",
     featured: false,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1200&q=80",
-        alt: "Pantalla de pedido de comida representando una aplicación estilo PedidosYa.",
+        url: "/algo-que-pedir-cover.jpg",
+        alt: "Menú de Pizzería Don Mateo en la app de Algo Que Pedir, en un celular inclinado.",
       },
     ],
     createdAt: new Date("2025-11-01T00:00:00.000Z").toISOString(),

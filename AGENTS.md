@@ -53,7 +53,9 @@ client-side sobre HTML/JS estáticos.
   celular, en un marco inclinado sobre la misma captura desenfocada; las
   capturas salen de sus landings). Prioria y StudyQuest (2026-12-16) usan
   una captura real de su app en un celular inclinado, 1600x1000 sobre un
-  degradado con su color (`public/<id>-cover.jpg`). El resto usa
+  degradado con su color (`public/<id>-cover.jpg`); Algo Que Pedir (2026-12-22)
+  igual, con una pantalla del rediseño de su landing (`landing-algoquepedir`,
+  ADR 0002 de ese repo) en vez de una captura real. El resto usa
   Unsplash (dominio permitido en `next.config.ts`).
   `images: []` en un proyecto cae a un placeholder con el nombre.
 

@@ -5,6 +5,7 @@ import { flushSync } from "react-dom"
 import { motion, MotionConfig, useReducedMotion } from "motion/react"
 import type { Project } from "@/lib/projects/project"
 import { ProjectLinks, ProjectVisual, StackChips, StatusPill } from "@/components/project-parts"
+import { useGenie } from "@/components/motion/use-genie"
 import { useSwipeClose } from "@/components/motion/use-swipe-close"
 
 const EASE = [0.2, 0.8, 0.2, 1] as const
@@ -17,6 +18,7 @@ const year = (project: Project) => new Date(project.createdAt).getUTCFullYear()
  * and that row reveals its links and note. Below lg, rows carry a thumbnail and a tap
  * opens a bottom sheet on a native <dialog> (showModal(): focus trap, Escape, focus return,
  * top layer); it also closes by swiping down, tapping the backdrop or the close button.
+ * From lg a click opens the same sheet as a centred panel out of the row (genie, useGenie).
  * The static HTML ships no inline opacity: without JS every row shows its links (globals.css).
  */
 export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
@@ -25,6 +27,7 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
   const sheet = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const { panel, y, drag, reset, startDrag, endDrag } = useSwipeClose(sheet)
+  const genie = useGenie(sheet)
   const reduce = useReducedMotion()
   const list = useRef<HTMLUListElement>(null)
   const [bar, setBar] = useState<{ top: number; height: number } | null>(null)
@@ -43,16 +46,15 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
     return () => observer.disconnect()
   }, [active])
 
-  const openSheet = (i: number) => {
-    const dialog = sheet.current
-    if (!dialog) return
+  // From lg the sheet opens out of the clicked row and goes back into it on close (genie).
+  const openSheet = (i: number, row: HTMLElement | null) => {
     // Render the chosen project before the dialog shows, so the old one never flashes.
     flushSync(() => setSheetIndex(i))
     reset()
-    dialog.showModal()
+    genie.open(row)
   }
 
-  const closeSheet = () => sheet.current?.close()
+  const closeSheet = genie.close
 
   const current = projects[sheetIndex]
 
@@ -84,7 +86,7 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
               <div className="min-w-0">
                 <div className="flex items-center gap-3">
                   <h4 className="min-w-0 flex-1 text-lg font-semibold leading-7 lg:text-xl">
-                    <button aria-haspopup="dialog" className="pindex-trigger" onClick={() => openSheet(i)} type="button">
+                    <button aria-haspopup="dialog" className="pindex-trigger" onClick={(e) => openSheet(i, e.currentTarget.closest("li"))} type="button">
                       {project.title}
                     </button>
                   </h4>
@@ -120,6 +122,11 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
       <dialog
         aria-labelledby={titleId}
         className="project-sheet"
+        // Escape plays the same exit as the close button.
+        onCancel={(e) => {
+          e.preventDefault()
+          closeSheet()
+        }}
         // A click on the backdrop lands on the <dialog> itself, never on its inner panel.
         onClick={(e) => e.target === e.currentTarget && closeSheet()}
         ref={sheet}
